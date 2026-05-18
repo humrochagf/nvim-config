@@ -1,85 +1,91 @@
 local lsp_list = {
   -- Python
-  'jinja_lsp',
-  'ruff',
-  'zuban',
+  "jinja_lsp",
+  "ruff",
+  "zuban",
 
   -- Javascript / Typescript
-  'eslint',
-  'ts_ls',
+  "eslint",
+  "ts_ls",
 
   -- JSON
-  'jsonls',
+  "jsonls",
 
   -- Lua
-  'lua_ls',
+  "lua_ls",
 
   -- Zig
-  'zls',
+  "zls",
 
   -- Rust
-  'rust_analyzer',
+  "rust_analyzer",
 
   -- Go
-  'gopls',
+  "gopls",
 
   -- SASS
-  'somesass_ls',
+  "somesass_ls",
 
   -- HTML
-  'emmet_language_server',
+  "emmet_language_server",
 
   -- Bash
-  'bashls',
+  "bashls",
 
   -- TOML
-  'taplo',
+  "taplo",
 
   -- YAML
-  'yamlls',
+  "yamlls",
 
   -- Markdown
-  'marksman',
+  "marksman",
 
   -- Docker
-  'dockerls',
-  'docker_compose_language_service',
+  "dockerls",
+  "docker_compose_language_service",
 
   -- Terraform
-  'terraformls',
+  "terraformls",
 
   -- Helm
-  'helm_ls',
+  "helm_ls",
+
+  -- C#
+  "roslyn@5.8.0-1.26266.2",
+  "netcoredbg",
 }
 
 return {
   -- Language server installer
   {
     "mason-org/mason.nvim",
-    config = function()
-      require("mason").setup({
-        ui = {
+    opts = {
+      ensure_installed = lsp_list,
+      registries = {
+        "github:mason-org/mason-registry",
+        "github:Crashdummyy/mason-registry",
+      },
+      ui = {
           border = "rounded",
-          icons = {
-            package_installed = "✓",
-            package_pending = "➜",
-            package_uninstalled = "✗",
-          },
-        },
-      })
-    end
+        icons = {
+          package_installed = "✓",
+          package_pending = "➜",
+          package_uninstalled = "✗"
+        }
+      }
+    },
   },
 
   -- Language server configuration
   {
     "mason-org/mason-lspconfig.nvim",
     dependencies = {
-        "mason-org/mason.nvim",
-        "neovim/nvim-lspconfig",
+      "mason-org/mason.nvim",
+      "neovim/nvim-lspconfig",
     },
     opts = {
       auto_install = true,
-      ensure_installed = lsp_list,
     }
   },
 
@@ -238,5 +244,12 @@ return {
   -- Python specific
   {
     "Vimjas/vim-python-pep8-indent",
+  },
+
+  -- C# specific
+  {
+    "seblyng/roslyn.nvim",
+    lazy = false,
+    ft = { "cs", "razor" }
   },
 }
