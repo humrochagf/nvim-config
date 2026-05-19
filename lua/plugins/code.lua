@@ -52,6 +52,7 @@ local lsp_list = {
   "helm_ls",
 
   -- C#
+  "csharpier",
   "roslyn@5.8.0-1.26266.2",
   "netcoredbg",
 }
@@ -61,7 +62,6 @@ return {
   {
     "mason-org/mason.nvim",
     opts = {
-      ensure_installed = lsp_list,
       registries = {
         "github:mason-org/mason-registry",
         "github:Crashdummyy/mason-registry",
@@ -85,6 +85,7 @@ return {
       "neovim/nvim-lspconfig",
     },
     opts = {
+      ensure_installed = lsp_list,
       auto_install = true,
     }
   },
