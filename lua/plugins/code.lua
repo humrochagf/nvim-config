@@ -50,10 +50,12 @@ local lsp_list = {
 
   -- Helm
   "helm_ls",
+}
 
+local tools_list = {
   -- C#
   "csharpier",
-  "roslyn@5.8.0-1.26266.2",
+  "roslyn",
   "netcoredbg",
 }
 
@@ -67,7 +69,7 @@ return {
         "github:Crashdummyy/mason-registry",
       },
       ui = {
-          border = "rounded",
+        border = "rounded",
         icons = {
           package_installed = "✓",
           package_pending = "➜",
@@ -88,6 +90,20 @@ return {
       ensure_installed = lsp_list,
       auto_install = true,
     }
+  },
+
+  -- Language tools installer
+  {
+    "WhoIsSethDaniel/mason-tool-installer.nvim",
+    dependencies = {
+      "mason-org/mason.nvim",
+      "neovim/nvim-lspconfig",
+    },
+    config = function()
+      require("mason-tool-installer").setup {
+        ensure_installed = tools_list,
+      }
+    end,
   },
 
   -- Code highlight
