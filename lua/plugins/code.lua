@@ -126,6 +126,7 @@ return {
         "markdown",
         "markdown_inline",
         "python",
+        "razor",
         "regex",
         "rust",
         "terraform",
