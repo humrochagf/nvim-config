@@ -1,8 +1,8 @@
 -- Leave insert mode with jj
-vim.cmd("inoremap jj <esc>")
+vim.keymap.set("i", "jj", "<esc>")
 
 -- Redo with U
-vim.cmd("nmap U <C-r>")
+vim.keymap.set("n", "U", "<C-r>")
 
 -- Navigate vim panes better
 vim.keymap.set("n", "<c-k>", ":wincmd k<CR>")

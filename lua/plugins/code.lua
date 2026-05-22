@@ -266,7 +266,6 @@ return {
   -- C# specific
   {
     "seblyng/roslyn.nvim",
-    lazy = false,
     ft = { "cs", "razor" }
   },
 }

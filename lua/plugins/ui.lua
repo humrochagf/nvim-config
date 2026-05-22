@@ -42,12 +42,6 @@ return {
         [[                                                                       ]],
       }
 
-      _Gopts = {
-        position = "center",
-        hl = "Type",
-        wrap = "overflow"
-      }
-
       -- Set menu
       dashboard.section.buttons.val = {
         dashboard.button("e", "   New file", ":ene <BAR> startinsert <CR>"),
