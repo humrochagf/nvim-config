@@ -24,6 +24,7 @@ vim.opt.fcs = 'eob: '                                     -- remove the ~ chars 
 vim.api.nvim_create_autocmd("FileType", {
   pattern = {
     "html",
+    "htmldjango",
     "javascript",
     "json",
     "lua",

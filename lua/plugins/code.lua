@@ -1,8 +1,8 @@
 local lsp_list = {
   -- Python
-  "jinja_lsp",
   "ruff",
   "zuban",
+  "djlsp",
 
   -- Javascript / Typescript
   "eslint",
@@ -89,7 +89,7 @@ return {
     opts = {
       ensure_installed = lsp_list,
       auto_install = true,
-    }
+    },
   },
 
   -- Language tools installer
@@ -136,6 +136,7 @@ return {
         "go",
         "helm",
         "html",
+        "htmldjango",
         "http",
         "javascript",
         "json",
