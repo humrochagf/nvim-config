@@ -27,6 +27,7 @@ local lsp_list = {
   "somesass_ls",
 
   -- HTML
+  "html",
   "emmet_language_server",
 
   -- Bash
@@ -134,6 +135,7 @@ return {
         "dockerfile",
         "go",
         "helm",
+        "html",
         "http",
         "javascript",
         "json",
