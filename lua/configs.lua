@@ -23,12 +23,14 @@ vim.opt.fcs = 'eob: '                                     -- remove the ~ chars 
 -- Languages that defaults to 2 spaces indentation
 vim.api.nvim_create_autocmd("FileType", {
   pattern = {
+    "html",
     "javascript",
     "json",
     "lua",
     "markdown",
     "toml",
     "typescript",
+    "xml",
     "yaml",
   },
   callback = function()
