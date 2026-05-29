@@ -60,6 +60,35 @@ local tools_list = {
   "netcoredbg",
 }
 
+local ts_parser_list = {
+  "bash",
+  "c",
+  "c_sharp",
+  "cpp",
+  "css",
+  "dockerfile",
+  "go",
+  "helm",
+  "html",
+  "htmldjango",
+  "http",
+  "javascript",
+  "json",
+  "lua",
+  "markdown",
+  "markdown_inline",
+  "python",
+  "razor",
+  "regex",
+  "rust",
+  "terraform",
+  "toml",
+  "typescript",
+  "vim",
+  "yaml",
+  "zig",
+}
+
 return {
   -- Language server installer
   {
@@ -109,62 +138,14 @@ return {
 
   -- Code highlight
   {
-    "nvim-treesitter/nvim-treesitter",
-    lazy = false,
-    branch = "main",
-    build = ":TSUpdate",
-    main = "nvim-treesitter",
-    init = function()
-      vim.api.nvim_create_autocmd(
-        "FileType",
-        {
-          callback = function()
-            -- Enable treesitter highlighting and disable regex syntax
-            pcall(vim.treesitter.start)
-            -- Enable treesitter-based indentation
-            vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
-          end,
-        }
-      )
-
-      local ensureInstalled = {
-        "bash",
-        "c",
-        "c_sharp",
-        "cpp",
-        "css",
-        "dockerfile",
-        "go",
-        "helm",
-        "html",
-        "htmldjango",
-        "http",
-        "javascript",
-        "json",
-        "lua",
-        "markdown",
-        "markdown_inline",
-        "python",
-        "razor",
-        "regex",
-        "rust",
-        "terraform",
-        "toml",
-        "typescript",
-        "vim",
-        "yaml",
-        "zig",
-      }
-
-      local alreadyInstalled = require("nvim-treesitter.config").get_installed()
-
-      local parsersToInstall = vim.iter(ensureInstalled)
-          :filter(function(parser)
-            return not vim.tbl_contains(alreadyInstalled, parser)
-          end)
-          :totable()
-      require("nvim-treesitter").install(parsersToInstall)
-    end,
+    "romus204/tree-sitter-manager.nvim",
+    dependencies = {}, -- tree-sitter CLI must be installed system-wide
+    config = function()
+      require("tree-sitter-manager").setup({
+        ensure_installed = ts_parser_list,
+        border = "rounded",
+      })
+    end
   },
 
   -- Code snippets

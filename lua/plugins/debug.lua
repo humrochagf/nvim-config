@@ -31,6 +31,7 @@ return {
           name = "LAUNCH directly from nvim",
           request = "launch",
           program = function()
+            -- this dependency is part of "ramboe/ramboe-dotnet-utils"
             return require("dap-dll-autopicker").build_dll_path()
           end
         },

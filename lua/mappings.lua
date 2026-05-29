@@ -20,7 +20,7 @@ wk.add({
   { "<leader>w", "<cmd>w!<CR>", desc = "Save", icon = "" },
   { "<leader>q", "<cmd>confirm q<CR>", desc = "Quit", icon = { icon = "", color = "red" } },
 
-  { "<leader>e", "<cmd>Neotree toggle<CR>", desc = "Toggle navigation", icon = "" },
+  { "<leader>e", "<cmd>Neotree toggle<CR>", desc = "Toggle Navigation", icon = "" },
   { "<leader>b", "<cmd>Neotree buffers reveal float<CR>", desc = "Show Buffers" },
 
   { "<leader>n", group = "Notifications", icon = "󰆈" },
@@ -71,10 +71,11 @@ wk.add({
 
   -- UI shortcuts
   { ",d", "<cmd>Alpha<CR>", desc = "Dashboard", icon = "󰕮" },
-  { ",e", "<cmd>Neotree toggle<CR>", desc = "Toggle navigation", icon = "" },
+  { ",e", "<cmd>Neotree toggle<CR>", desc = "Toggle Navigation", icon = "" },
   { ",f", "<cmd>Telescope find_files<cr>", desc = "Find File", icon = "" },
   { ",g", "<cmd>Telescope live_grep<cr>", desc = "Find Word", icon = "󰱼" },
   { ",h", function() harpoon.ui:toggle_quick_menu(harpoon:list()) end, desc = "Harpoon", icon = "󰛢" },
   { ",l", "<cmd>Lazy<cr>", desc = "Lazy", icon = "󰒲" },
   { ",m", "<cmd>Mason<cr>", desc = "Mason", icon = "󱌣" },
+  { ",t", "<cmd>TSManager<cr>", desc = "Treesitter Manager", icon = "" },
 })

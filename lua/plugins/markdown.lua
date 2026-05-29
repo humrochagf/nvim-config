@@ -3,7 +3,6 @@ if vim.g.os == "Windows" or vim.g.os == "Wsl" then
     {
       "MeanderingProgrammer/render-markdown.nvim",
       dependencies = {
-        "nvim-treesitter/nvim-treesitter",
         "nvim-tree/nvim-web-devicons",
       },
       opts = {},
@@ -20,7 +19,6 @@ else
       "MeanderingProgrammer/render-markdown.nvim",
       opts = {},
       dependencies = {
-        "nvim-treesitter/nvim-treesitter",
         "nvim-tree/nvim-web-devicons",
         "3rd/image.nvim",
       },
