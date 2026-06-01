@@ -56,7 +56,7 @@ local lsp_list = {
 
 local tools_list = {
   -- C#
-  "roslyn-unstable",
+  "roslyn-nightly",
   "netcoredbg",
 }
 
