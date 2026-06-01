@@ -21,7 +21,11 @@ wk.add({
   { "<leader>q", "<cmd>confirm q<CR>", desc = "Quit", icon = { icon = "", color = "red" } },
 
   { "<leader>e", "<cmd>Neotree toggle<CR>", desc = "Toggle Navigation", icon = "" },
-  { "<leader>b", "<cmd>Neotree buffers reveal float<CR>", desc = "Show Buffers" },
+
+
+  { "<leader>b", group = "Buffers", icon = "" },
+  { "<leader>bm", "<cmd>Neotree buffers reveal float<cr>", desc = "Buffer Menu" },
+  { "<leader>bp", function() require("cokeline.mappings").pick("focus") end, desc = "Buffer Picker" },
 
   { "<leader>n", group = "Notifications", icon = "󰆈" },
   { "<leader>nd", "<cmd>NoiceDismiss<CR>", desc = "Dismiss Messages" },
@@ -70,7 +74,8 @@ wk.add({
   { "<leader>du", "<cmd>lua require'dap'.step_out()<cr>", desc = "Step Out" },
 
   -- UI shortcuts
-  { ",d", "<cmd>Alpha<CR>", desc = "Dashboard", icon = "󰕮" },
+  { ",a", "<cmd>Alpha<CR>", desc = "Dashboard", icon = "󰕮" },
+  { ",b", "<cmd>Neotree buffers reveal float<cr>", desc = "Buffer Menu", icon = "" },
   { ",e", "<cmd>Neotree toggle<CR>", desc = "Toggle Navigation", icon = "" },
   { ",f", "<cmd>Telescope find_files<cr>", desc = "Find File", icon = "" },
   { ",g", "<cmd>Telescope live_grep<cr>", desc = "Find Word", icon = "󰱼" },
