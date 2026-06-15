@@ -3,7 +3,7 @@ local lsp_list = {
   "ruff",
   "zuban",
   "djlsp",
-  "pyright",
+  "basedpyright",
 
   -- Javascript / Typescript
   "eslint",
@@ -122,6 +122,7 @@ return {
     },
     opts = {
       ensure_installed = lsp_list,
+      automatic_enable = lsp_list,
       auto_install = true,
     },
   },
@@ -190,6 +191,10 @@ return {
           ["<CR>"] = cmp.mapping(function(fallback)
             if cmp.visible() and luasnip.expandable() then
               luasnip.expand()
+            elseif cmp.visible() and cmp.get_selected_entry() then
+              cmp.confirm({
+                select = true,
+              })
             else
               fallback()
             end
