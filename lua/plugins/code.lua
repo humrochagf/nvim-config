@@ -89,6 +89,7 @@ local ts_parser_list = {
   "toml",
   "typescript",
   "vim",
+  "vimdoc",
   "yaml",
   "zig",
 }
