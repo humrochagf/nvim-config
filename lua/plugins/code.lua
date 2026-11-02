@@ -3,7 +3,6 @@ local lsp_list = {
   "ruff",
   "zuban",
   "djlsp",
-  "basedpyright",
 
   -- Javascript / Typescript
   "eslint",
