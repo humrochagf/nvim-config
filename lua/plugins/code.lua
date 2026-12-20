@@ -125,7 +125,6 @@ return {
     },
     opts = {
       ensure_installed = lsp_list,
-      automatic_enable = lsp_list,
       auto_install = true,
     },
   },
