@@ -34,7 +34,7 @@ local lsp_list = {
   "bashls",
 
   -- TOML
-  "taplo",
+  "tombi",
 
   -- YAML
   "yamlls",
@@ -54,6 +54,9 @@ local lsp_list = {
 }
 
 local tools_list = {
+  -- Python
+  "pyproject-fmt",
+
   -- C#
   "roslyn-nightly",
   "netcoredbg",
