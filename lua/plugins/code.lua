@@ -1,7 +1,6 @@
 local lsp_list = {
   -- Python
   "ruff",
-  "zuban",
   "djlsp",
 
   -- Javascript / Typescript
@@ -56,6 +55,7 @@ local lsp_list = {
 local tools_list = {
   -- Python
   "pyproject-fmt",
+  "ty",
 
   -- C#
   "roslyn-nightly",

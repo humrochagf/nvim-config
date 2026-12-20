@@ -46,3 +46,12 @@ vim.api.nvim_create_autocmd("FileType", {
 vim.cmd [[
   set invlist
 ]]
+
+-- Show code diagnostic dialog when jumping to next occurrence
+vim.diagnostic.config({
+  jump = {
+    on_jump = function(_, bufnr)
+      vim.diagnostic.open_float({ bufnr = bufnr, scope = 'cursor', focus = false })
+    end,
+  },
+})
